@@ -1,0 +1,92 @@
+.request-list h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: #1a1a2e;
+}
+
+.loading,
+.error,
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 1rem;
+  color: #666;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.requests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.request-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: #1a1a2e;
+}
+
+.priority-badge {
+  flex-shrink: 0;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.card-type {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.card-description {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: #e0e7ff;
+  color: #4a6cf7;
+}
+
+.card-date {
+  font-size: 0.8125rem;
+  color: #999;
+}

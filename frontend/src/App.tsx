@@ -9,6 +9,7 @@ function App(): React.JSX.Element {
   const [requests, setRequests] = useState<Request[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const loadRequests = useCallback(async (): Promise<void> => {
     try {
@@ -33,6 +34,10 @@ function App(): React.JSX.Element {
     void loadRequests();
   }
 
+  const filteredRequests = requests.filter((req) =>
+    req.equipmentName.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="app">
       <header className="app-header">
@@ -44,9 +49,12 @@ function App(): React.JSX.Element {
         </div>
         <div className="app-content">
           <RequestList
-            requests={requests}
+            requests={filteredRequests}
+            allRequests={requests}
             isLoading={isLoading}
             error={error}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
           />
         </div>
       </main>

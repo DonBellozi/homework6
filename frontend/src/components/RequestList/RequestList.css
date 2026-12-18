@@ -6,7 +6,8 @@
 
 .loading,
 .error,
-.empty {
+.empty,
+.not-found {
   text-align: center;
   padding: 40px 20px;
   font-size: 1rem;
@@ -15,6 +16,32 @@
 
 .error {
   color: #dc2626;
+}
+
+.not-found {
+  color: #999;
+  font-style: italic;
+}
+
+.search-bar {
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #4a6cf7;
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
 }
 
 .requests-grid {

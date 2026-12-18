@@ -3,8 +3,11 @@ import './RequestList.css';
 
 interface RequestListProps {
   requests: Request[];
+  allRequests: Request[];
   isLoading: boolean;
   error: string | null;
+  searchQuery: string;
+  onSearchChange: (value: string) => void;
 }
 
 const PRIORITY_LABELS: Record<Request['priority'], string> = {
@@ -39,7 +42,14 @@ function formatDate(iso: string): string {
   });
 }
 
-function RequestList({ requests, isLoading, error }: RequestListProps): React.JSX.Element {
+function RequestList({
+                       requests,
+                       allRequests,
+                       isLoading,
+                       error,
+                       searchQuery,
+                       onSearchChange
+                     }: RequestListProps): React.JSX.Element {
   if (isLoading) {
     return (
       <div className="request-list">
@@ -57,9 +67,43 @@ function RequestList({ requests, isLoading, error }: RequestListProps): React.JS
   }
 
   if (requests.length === 0) {
+    if (isLoading) {
+      return (
+        <div className="request-list">
+          <div className="loading">Загрузка заявок...</div>
+        </div>
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="request-list">
+          <div className="error">Ошибка: {error}</div>
+        </div>
+      );
+    }
+
+    if (allRequests.length === 0) {
+      return (
+        <div className="request-list">
+          <div className="empty">Заявок пока нет. Создайте первую!</div>
+        </div>
+      );
+    }
+
     return (
       <div className="request-list">
-        <div className="empty">Заявок пока нет. Создайте первую!</div>
+        <h2>Заявки (0)</h2>
+        <div className="search-bar">
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Поиск по названию оборудования..."
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+          />
+        </div>
+        <div className="not-found">Заявки не найдены</div>
       </div>
     );
   }
@@ -67,6 +111,15 @@ function RequestList({ requests, isLoading, error }: RequestListProps): React.JS
   return (
     <div className="request-list">
       <h2>Заявки ({requests.length})</h2>
+      <div className="search-bar">
+        <input
+          type="text"
+          className="search-input"
+          placeholder="Поиск по названию оборудования..."
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+        />
+      </div>
       <div className="requests-grid">
         {requests.map((req) => (
           <div key={req.id} className="request-card">

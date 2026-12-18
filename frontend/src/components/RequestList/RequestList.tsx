@@ -39,7 +39,7 @@ function formatDate(iso: string): string {
   });
 }
 
-function RequestList({ requests, isLoading, error }: RequestListProps): JSX.Element {
+function RequestList({ requests, isLoading, error }: RequestListProps): React.JSX.Element {
   if (isLoading) {
     return (
       <div className="request-list">

@@ -5,7 +5,7 @@ import RequestForm from './components/RequestForm/RequestForm';
 import RequestList from './components/RequestList/RequestList';
 import './App.css';
 
-function App(): JSX.Element {
+function App(): React.JSX.Element {
   const [requests, setRequests] = useState<Request[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

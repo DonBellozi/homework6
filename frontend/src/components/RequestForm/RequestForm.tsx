@@ -14,7 +14,7 @@ const PRIORITIES: Array<{ value: CreateRequestDto['priority']; label: string }> 
   { value: 'critical', label: 'Критический' },
 ];
 
-export default function RequestForm({ onSubmitted }: RequestFormProps): JSX.Element {
+export default function RequestForm({ onSubmitted }: RequestFormProps): React.JSX.Element {
   const [equipmentName, setEquipmentName] = useState('');
   const [equipmentType, setEquipmentType] = useState('');
   const [description, setDescription] = useState('');

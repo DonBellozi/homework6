@@ -25,6 +25,22 @@ export default function RequestForm({ onSubmitted }: RequestFormProps): React.JS
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     setError(null);
+
+    if (!equipmentName.trim()) {
+      setError('Введите название оборудования');
+      return;
+    }
+
+    if (!equipmentType.trim()) {
+      setError('Введите тип оборудования');
+      return;
+    }
+
+    if (!description.trim()) {
+      setError('Введите описание проблемы');
+      return;
+    }
+
     setIsSubmitting(true);
 
     const dto: CreateRequestDto = {
